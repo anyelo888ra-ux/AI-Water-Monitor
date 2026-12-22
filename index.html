@@ -82,7 +82,16 @@ let keyBuffer="";document.addEventListener("keydown",e=>{if(e.key.length===1){ke
 let logoClicks=0;$("brandLogo").addEventListener("click",e=>{logoClicks++;if(logoClicks>=7){e.preventDefault();showEgg();logoClicks=0}});
 function showEgg(){$("easterEgg").classList.add("show")}
 $("closeEgg").addEventListener("click",()=>$("easterEgg").classList.remove("show"));
-function tick(){const now=new Date();$("clock").textContent=now.toLocaleTimeString(undefined,{hour12:false});$("today").textContent=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});const end=new Date(now);end.setHours(24,0,0,0);let t=Math.max(0,end-now);const h=Math.floor(t/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);$("countdown").textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");const key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");if(localStorage.getItem("awm-day")!==key){localStorage.setItem("awm-day",key);localStorage.setItem("awm-verified-litres","0")}}
-$("search").addEventListener("input",render);document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));$("companyCount").textContent=companies.length;$("allCount").textContent=companies.length;render();tick();setInterval(tick,1000);
+function tick(){
+ const now=new Date();
+ $("clock").textContent=now.toLocaleTimeString(undefined,{hour12:false});
+ $("today").textContent=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ const end=new Date(now);end.setHours(24,0,0,0);
+ const t=Math.max(0,end-now),h=Math.floor(t/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);
+ $("countdown").textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+ const key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+ if(localStorage.getItem("awm-day")!==key){localStorage.setItem("awm-day",key);localStorage.setItem("awm-verified-litres","0")}
+}
+tick();setInterval(tick,1000);
 </script>
 </body></html>
