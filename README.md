@@ -5,21 +5,22 @@ Observatorio web independiente para explorar empresas de IA y visualizar referen
 ## Contador global
 El contador principal es una **estimación de referencia mundial para centros de datos**, no una medición en vivo ni una cifra exclusiva de IA.
 
-Base usada:
-- 885.000 millones de litros asociados a centros de datos durante 2025.
+Base usada por la Agencia Internacional de Energía (IEA), para 2025:
+- 885.000 millones de litros de consumo de agua asociado a centros de datos.
 - 240.000 millones de litros de uso directo dentro de los centros de datos.
-- Diferencia calculada: componente restante asociado al total; se presenta como estimación indirecta, no como telemetría de cada proveedor.
+- Casi el 40% del total se asocia a la generación de electricidad.
+- El resto se asocia a fabricación de semiconductores y suministro primario de energía.
 
-Fuente: International Energy Agency, *World Energy Outlook 2026*, sección de centros de datos. https://www.iea.org/reports/world-energy-outlook-2026
+Fuente: International Energy Agency, *World Energy Outlook 2026*, recuadro 1.10 y figura 1.39. https://www.iea.org/reports/world-energy-outlook-2026
 
-La página distribuye el total anual uniformemente entre 365 días y 86.400 segundos para producir una tasa de referencia que se actualiza cada segundo. El contador diario arranca en 00:00 UTC y muestra por separado la hora local del visitante.
+La página distribuye el total anual uniformemente entre 365 días y 86.400 segundos para producir una tasa de referencia que se actualiza cada segundo. El contador diario arranca a las 00:00 UTC y muestra por separado la hora local del visitante. El desglose es aproximado porque la IEA informa proporciones redondeadas.
 
-**Límite importante:** el total incluye centros de datos que no ejecutan IA. No existe en este panel un desglose mundial público, completo y comparable del consumo exclusivo de las 22 empresas listadas. No debe interpretarse como el consumo exacto actual de esas compañías.
+**Límite importante:** el total incluye centros de datos que no ejecutan IA, además de otros usos de agua de la cadena de suministro. No existe en este panel un desglose mundial público, completo y comparable del consumo exclusivo de las 22 empresas listadas. No debe interpretarse como el consumo exacto actual de esas compañías.
 
 ## Funciones
 - Reloj local y fecha.
 - Contador global estimado que se actualiza cada segundo.
-- Desglose estimado entre uso directo y componente restante.
+- Desglose aproximado: refrigeración directa, generación eléctrica y fabricación/suministro energético.
 - Reinicio diario sincronizado a las 00:00 UTC.
 - Directorio de 22 empresas y servicios de IA.
 - Búsqueda por empresa o servicio.
