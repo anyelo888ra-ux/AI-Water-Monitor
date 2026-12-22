@@ -64,7 +64,7 @@ function makeLogo(title,fallback,alt,domain){
 const waterData={
  "OpenAI":{status:"Dato por consulta",period:"Estudio publicado en diciembre de 2026; solicitudes de julio de 2026",scope:"ChatGPT y Codex · mediana por solicitud",metrics:[["Agua directa en centro de datos","0,002 ml / consulta"],["Agua para generar electricidad (sitios de EE. UU.)","0,91 ml / consulta"]],note:"No es un total diario de OpenAI. El dato indirecto corresponde solo a sitios estadounidenses.",source:"https://openai.com/index/how-much-water-and-electricity-does-ai-use/"},
  "Google":{status:"Dato corporativo publicado",period:"Año 2025 · informe ambiental 2026",scope:"Centros de datos de Google · consumo directo",metrics:[["Consumo anual","39.8 mil millones L"],["Promedio diario calculado","109,1 millones L/día"]],note:"Convertido desde 10.523 millones de galones. No es consumo exclusivo de Gemini; incluye todos los centros de datos.",source:"https://sustainability.google/files/google-2026-environmental-report.pdf"},
- "Microsoft":{status:"Dato corporativo publicado",period:"Año fiscal 2025 · julio 2024 a junio 2025",scope:"Operaciones globales de Microsoft · consumo total",metrics:[["Consumo anual","8,17 mil millones L"],["Promedio diario calculado","22,4 millones L/día"],["WUE global de centros de datos","0,27 L/kWh"]],note:"El volumen es de las operaciones de Microsoft, no solo centros de datos ni solo Copilot. WUE mide litros de agua de refrigeración/humidificación por kWh de TI.",source:"https://datacenters.microsoft.com/sustainability/efficiency/"},
+ "Microsoft":{status:"Dato corporativo publicado",period:"Año fiscal 2025 · julio 2024 a junio 2025",scope:"Operaciones globales de Microsoft · consumo total",metrics:[["Consumo anual","8,17 mil millones L"],["Promedio diario calculado","22,4 millones L/día"],["WUE global de centros de datos","0,27 L/kWh"]],note:"El volumen es de las operaciones de Microsoft, no solo centros de datos ni solo Copilot. WUE mide litros de agua de refrigeración/humidificación por kWh de TI.",source:"https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"},
  "Meta":{status:"Dato corporativo publicado",period:"Año 2025 · informe de sostenibilidad 2026",scope:"Operaciones y centros de datos de Meta",metrics:[["Consumo directo total","2,99 mil millones L/año"],["Parte atribuida a centros de datos","2,85 mil millones L/año"],["Agua indirecta asociada a electricidad","98,8 mil millones L/año"],["WUE de centros de datos","0,14 L/kWh"]],note:"Directo e indirecto son categorías distintas. La cifra indirecta corresponde al agua asociada a la electricidad comprada.",source:"https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"},
  "Amazon":{status:"Indicador publicado · volumen no disponible",period:"Año 2025 · informe de sostenibilidad 2025",scope:"Centros de datos de Amazon",metrics:[["Eficiencia hídrica (WUE)","0,12 L/kWh"],["Reducción de agua de refrigeración en 2025","938 millones L"]],note:"Amazon publica WUE y reducción de agua de refrigeración, pero estos datos no equivalen al volumen total consumido por todos sus centros de datos.",source:"https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf"},
  "Alibaba":{status:"Dato corporativo publicado",period:"Año fiscal terminado el 31 de marzo de 2025",scope:"Grupo Alibaba · consumo total de agua",metrics:[["Consumo anual","13,48 mil millones L"],["Promedio diario calculado","36,9 millones L/día"],["WUE promedio de Alibaba Cloud","1,144 L/kWh"]],note:"El volumen total es del grupo, no solo Alibaba Cloud ni Qwen. El WUE corresponde a centros de datos Alibaba Cloud bajo control operativo.",source:"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601088.pdf"},
@@ -75,9 +75,10 @@ let activeFilter="all";
 function render(){
  const q=$("search").value.trim().toLowerCase();
  const found=companies.filter(c=>(c[0]+" "+c[1]).toLowerCase().includes(q));
+ const visible=activeFilter==="unknown"?found.filter(c=>!waterData[c[0]]):found;
  const grid=$("aiGrid");grid.replaceChildren();
- if(!found.length){const p=document.createElement("p");p.className="empty";p.textContent="No se encontraron empresas.";grid.append(p);return}
- found.forEach(c=>{
+ if(!visible.length){const p=document.createElement("p");p.className="empty";p.textContent="No se encontraron empresas.";grid.append(p);return}
+ visible.forEach(c=>{
   const card=document.createElement("article");card.className="ai-card";
   const head=document.createElement("div");head.className="ai-head";
   head.append(makeLogo(c[2],c[4],c[0],c[5]));
@@ -104,7 +105,7 @@ function render(){
 }
 $("search").addEventListener("input",render);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render()}));
-$("companyCount").textContent=companies.length;$("allCount").textContent=companies.length;render();
+$("companyCount").textContent=companies.length;$("allCount").textContent=companies.length;document.querySelector("[data-filter=unknown]").textContent="Sin datos públicos ("+companies.filter(c=>!waterData[c[0]]).length+")";render();
 let keyBuffer="";document.addEventListener("keydown",e=>{if(e.key.length===1){keyBuffer=(keyBuffer+e.key.toLowerCase()).slice(-6);if(keyBuffer==="amogus")showEgg()}});
 let logoClicks=0;$("brandLogo").addEventListener("click",e=>{logoClicks++;if(logoClicks>=7){e.preventDefault();showEgg();logoClicks=0}});
 function showEgg(){$("easterEgg").classList.add("show")}
