@@ -1,22 +1,36 @@
 # AI Water Monitor 💧
 
-Observatorio web independiente para explorar empresas de IA y reunir datos públicos sobre el consumo de agua asociado a sus servicios.
+Observatorio web independiente para explorar empresas de IA y visualizar referencias públicas sobre el uso de agua asociado a centros de datos.
 
-## Diseño y funciones
-- Dashboard oscuro, adaptable a escritorio y móvil.
-- Reloj local en vivo y cuenta atrás hasta la próxima medianoche.
-- Reinicio de la ventana diaria local; no representa un reinicio del consumo físico de los centros de datos.
-- Directorio de las 22 empresas y servicios definidos para este proyecto.
-- Búsqueda por empresa o producto de IA.
-- Iconos de compañía y de servicio consultados desde imágenes de páginas de Wikipedia cuando están disponibles; se usa un símbolo de respaldo cuando no hay miniatura.
+## Contador global
+El contador principal es una **estimación de referencia mundial para centros de datos**, no una medición en vivo ni una cifra exclusiva de IA.
+
+Base usada:
+- 885.000 millones de litros asociados a centros de datos durante 2025.
+- 240.000 millones de litros de uso directo dentro de los centros de datos.
+- Diferencia calculada: componente restante asociado al total; se presenta como estimación indirecta, no como telemetría de cada proveedor.
+
+Fuente: International Energy Agency, *World Energy Outlook 2026*, sección de centros de datos. https://www.iea.org/reports/world-energy-outlook-2026
+
+La página distribuye el total anual uniformemente entre 365 días y 86.400 segundos para producir una tasa de referencia que se actualiza cada segundo. El contador diario arranca en 00:00 UTC y muestra por separado la hora local del visitante.
+
+**Límite importante:** el total incluye centros de datos que no ejecutan IA. No existe en este panel un desglose mundial público, completo y comparable del consumo exclusivo de las 22 empresas listadas. No debe interpretarse como el consumo exacto actual de esas compañías.
+
+## Funciones
+- Reloj local y fecha.
+- Contador global estimado que se actualiza cada segundo.
+- Desglose estimado entre uso directo y componente restante.
+- Reinicio diario sincronizado a las 00:00 UTC.
+- Directorio de 22 empresas y servicios de IA.
+- Búsqueda por empresa o servicio.
+- Iconos consultados desde Wikipedia, con favicon web como alternativa.
 - Easter egg: escribe `amogus` o pulsa siete veces el logotipo.
-- Favicon SVG, banner de marca, metadatos Open Graph/Twitter, datos estructurados, sitemap y robots.txt.
-- Archivo de verificación HTML de Google en la raíz.
+- Favicon SVG, banner, Open Graph, Twitter Cards, datos estructurados, sitemap y robots.txt.
 
-## Política de transparencia
-Este proyecto no tiene acceso a la telemetría privada de los centros de datos. No inventa cifras ni presenta estimaciones como mediciones reales. Las empresas aparecen como «Sin telemetría pública verificable» hasta que haya datos trazables.
+## Transparencia
+Las cifras desconocidas no se convierten en cero. El contador es una extrapolación uniforme de una referencia anual histórica y no refleja variaciones por hora, ubicación, carga de servidores o tecnología de refrigeración.
 
-Toda cifra futura debe incluir fuente, fecha, región, unidad, periodo, metodología y clasificación (medida, reportada o estimada), separando agua directa e indirecta. Los datos desconocidos no son cero.
+Toda nueva cifra específica de una empresa deberá incluir fuente, fecha, región, unidad, periodo, metodología y clasificación (medida, reportada o estimada), separando agua directa e indirecta.
 
 ## Directorio
 OpenAI (ChatGPT/GPT), Google (Gemini/DeepMind), Anthropic (Claude), Microsoft (Copilot), Meta (Meta AI/Llama), xAI (Grok), DeepSeek, Alibaba (Qwen), Baidu (ERNIE), ByteDance (Doubao), Mistral (Le Chat), Moonshot (Kimi), Z.ai (GLM), MiniMax, Perplexity, NVIDIA, Adobe (Firefly), Amazon (Bedrock/Nova), Cohere (Command), ElevenLabs, Midjourney y Runway.
@@ -24,23 +38,14 @@ OpenAI (ChatGPT/GPT), Google (Gemini/DeepMind), Anthropic (Claude), Microsoft (C
 ## Deploy: GitHub Pages
 URL prevista: https://anyelo888ra-ux.github.io/AI-Water-Monitor/
 
-1. En GitHub abre **Settings → Pages**.
-2. En **Build and deployment**, selecciona **GitHub Actions** como Source.
-3. El workflow `.github/workflows/pages.yml` publica automáticamente cada push a `main`.
-
-También se puede importar el repositorio en Vercel como proyecto estático.
+En GitHub abre **Settings → Pages** y selecciona **GitHub Actions** como Source. El workflow `.github/workflows/pages.yml` publica automáticamente cada push a `main`.
 
 ## Indexación
 - Sitemap: https://anyelo888ra-ux.github.io/AI-Water-Monitor/sitemap.xml
 - Robots: https://anyelo888ra-ux.github.io/AI-Water-Monitor/robots.txt
 - Google verification file: `google9bff046b1306e7e3.html`
 
-Después de que el sitio esté publicado, añade la propiedad de prefijo de URL en Google Search Console y solicita verificación mediante el archivo HTML. Para Bing Webmaster Tools se puede importar la propiedad verificada de Google o completar su propio proceso de verificación y enviar el sitemap. Brave debe poder rastrear la página; no existe garantía de inclusión inmediata.
-
-El archivo de Google debe conservar exactamente su nombre y contenido de verificación. El easter egg vive en la página principal, no dentro del archivo de verificación.
+La publicación e indexación dependen de los buscadores; el sitemap no garantiza inclusión inmediata.
 
 ## Desarrollo local
 Abre `index.html` en un navegador moderno o usa cualquier servidor estático local.
-
-## Estado
-Primera versión visual y SEO técnico básico. Los iconos de Wikipedia dependen de la disponibilidad de su API y las cifras reales aún no están conectadas a fuentes automáticas.
