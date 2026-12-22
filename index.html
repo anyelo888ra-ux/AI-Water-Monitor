@@ -48,15 +48,16 @@
 <footer><span>💧 AI Water Monitor</span><span>Proyecto comunitario · No afiliado a las empresas listadas</span><a href="https://github.com/anyelo888ra-ux/AI-Water-Monitor">Código abierto ↗</a></footer><div id="easterEgg" class="easter-egg" role="status" aria-live="polite"><span class="crewmate"></span><b>AMOGUS DETECTED</b><small>Encontraste al impostor del agua 👀</small><button id="closeEgg" aria-label="Cerrar">×</button></div>
 <script>
 const companies=[
-["OpenAI","ChatGPT · GPT","OpenAI","ChatGPT","◎"],["Google","Gemini · DeepMind","Google","Gemini (chatbot)","✦"],["Anthropic","Claude","Anthropic","Claude (language model)","✳"],["Microsoft","Copilot","Microsoft","Microsoft Copilot","▦"],["Meta","Meta AI · Llama","Meta","Meta AI","∞"],["xAI","Grok","xAI","Grok (chatbot)","𝕏"],["DeepSeek","DeepSeek","DeepSeek","DeepSeek","◈"],["Alibaba","Qwen","Alibaba Group","Qwen","阿"],["Baidu","ERNIE","Baidu","ERNIE Bot","度"],["ByteDance","Doubao","ByteDance","Doubao","豆"],["Mistral","Le Chat","Mistral AI","Le Chat (chatbot)","✣"],["Moonshot","Kimi","Moonshot AI","Kimi (chatbot)","☾"],["Z.ai","GLM","Zhipu AI","GLM (language model)","Z"],["MiniMax","MiniMax","MiniMax","MiniMax AI","M"],["Perplexity","Perplexity","Perplexity AI","Perplexity AI","◉"],["NVIDIA","NVIDIA AI","Nvidia","NVIDIA AI","◩"],["Adobe","Firefly","Adobe Inc.","Adobe Firefly","✿"],["Amazon","Bedrock · Nova","Amazon (company)","Amazon Bedrock","a"],["Cohere","Command","Cohere","Command (language model)","◌"],["ElevenLabs","Voice AI","ElevenLabs","ElevenLabs","≋"],["Midjourney","Image AI","Midjourney","Midjourney","◐"],["Runway","Video AI","Runway (company)","Runway (company)","▱"]
+["OpenAI","ChatGPT · GPT","OpenAI","ChatGPT","◎","openai.com","chatgpt.com"],["Google","Gemini · DeepMind","Google","Gemini (chatbot)","✦","google.com","gemini.google.com"],["Anthropic","Claude","Anthropic","Claude (language model)","✳","anthropic.com","claude.ai"],["Microsoft","Copilot","Microsoft","Microsoft Copilot","▦","microsoft.com","copilot.microsoft.com"],["Meta","Meta AI · Llama","Meta","Meta AI","∞","meta.com","meta.ai"],["xAI","Grok","xAI","Grok (chatbot)","𝕏","x.ai","grok.com"],["DeepSeek","DeepSeek","DeepSeek","DeepSeek","◈","deepseek.com","chat.deepseek.com"],["Alibaba","Qwen","Alibaba Group","Qwen","阿","alibabagroup.com","qwen.ai"],["Baidu","ERNIE","Baidu","ERNIE Bot","度","baidu.com","yiyan.baidu.com"],["ByteDance","Doubao","ByteDance","Doubao","豆","bytedance.com","doubao.com"],["Mistral","Le Chat","Mistral AI","Le Chat (chatbot)","✣","mistral.ai","chat.mistral.ai"],["Moonshot","Kimi","Moonshot AI","Kimi (chatbot)","☾","moonshot.ai","kimi.com"],["Z.ai","GLM","Zhipu AI","GLM (language model)","Z","z.ai","chat.z.ai"],["MiniMax","MiniMax","MiniMax","MiniMax AI","M","minimax.io","minimax.io"],["Perplexity","Perplexity","Perplexity AI","Perplexity AI","◉","perplexity.ai","perplexity.ai"],["NVIDIA","NVIDIA AI","Nvidia","NVIDIA AI","◩","nvidia.com","nvidia.com"],["Adobe","Firefly","Adobe Inc.","Adobe Firefly","✿","adobe.com","firefly.adobe.com"],["Amazon","Bedrock · Nova","Amazon (company)","Amazon Bedrock","a","amazon.com","aws.amazon.com"],["Cohere","Command","Cohere","Command (language model)","◌","cohere.com","cohere.com"],["ElevenLabs","Voice AI","ElevenLabs","ElevenLabs","≋","elevenlabs.io","elevenlabs.io"],["Midjourney","Image AI","Midjourney","Midjourney","◐","midjourney.com","midjourney.com"],["Runway","Video AI","Runway (company)","Runway (company)","▱","runwayml.com","runwayml.com"]
 ];
 const $=id=>document.getElementById(id);
 async function wikiImage(title){
  try{const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title));if(!r.ok)return null;const data=await r.json();return data.thumbnail?.source||data.originalimage?.source||null}catch{return null}
 }
-function makeLogo(title,fallback,alt){
+function makeLogo(title,fallback,alt,domain){
  const box=document.createElement("div");box.className="ai-logo";box.textContent=fallback;box.setAttribute("aria-label",alt);
- wikiImage(title).then(src=>{if(src){const img=document.createElement("img");img.src=src;img.alt=alt+" — imagen de Wikipedia";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();box.replaceChildren(img)}});
+ const showImage=(src,label)=>{const img=document.createElement("img");img.src=src;img.alt=alt+" — "+label;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();box.replaceChildren(img)};
+ wikiImage(title).then(src=>{if(src){showImage(src,"imagen de Wikipedia")}else if(domain){showImage("https://icons.duckduckgo.com/ip3/"+domain+".ico","icono web")}}).catch(()=>{if(domain)showImage("https://icons.duckduckgo.com/ip3/"+domain+".ico","icono web")});
  return box;
 }
 function render(){
@@ -67,8 +68,8 @@ function render(){
  found.forEach(c=>{
   const card=document.createElement("article");card.className="ai-card";
   const head=document.createElement("div");head.className="ai-head";
-  head.append(makeLogo(c[2],c[4],c[0]));
-  const serviceLogo=makeLogo(c[3],c[4],c[1]);serviceLogo.classList.add("service-logo");
+  head.append(makeLogo(c[2],c[4],c[0],c[5]));
+  const serviceLogo=makeLogo(c[3],c[4],c[1],c[6]);serviceLogo.classList.add("service-logo");
   const info=document.createElement("div");const title=document.createElement("h3");title.textContent=c[0];const sub=document.createElement("small");sub.textContent="Servicios: "+c[1];info.append(title,sub);head.append(info,serviceLogo);
   const p=document.createElement("p");p.className="ai-services";p.innerHTML="Consumo hídrico: <b>Sin cifra pública en tiempo real</b>";
   const status=document.createElement("div");status.className="ai-status";status.textContent="Sin telemetría pública verificable";
